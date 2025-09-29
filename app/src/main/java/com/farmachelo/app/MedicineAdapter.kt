@@ -1,0 +1,44 @@
+package com.farmachelo.app
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+
+class MedicineAdapter(
+    private val medicines: List<Medicine>,
+    private val onAddToCart: (Medicine) -> Unit
+) : RecyclerView.Adapter<MedicineAdapter.MedicineViewHolder>() {
+
+    class MedicineViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val nameTextView: TextView = itemView.findViewById(R.id.medicineName)
+        val descriptionTextView: TextView = itemView.findViewById(R.id.medicineDescription)
+        val priceTextView: TextView = itemView.findViewById(R.id.medicinePrice)
+        val imageView: ImageView = itemView.findViewById(R.id.medicineImage)
+        val addButton: Button = itemView.findViewById(R.id.addToCartButton)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MedicineViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_medicine, parent, false)
+        return MedicineViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: MedicineViewHolder, position: Int) {
+        val medicine = medicines[position]
+
+        holder.nameTextView.text = medicine.name
+        holder.descriptionTextView.text = medicine.description
+        holder.priceTextView.text = "$${medicine.price}"
+        holder.imageView.setImageResource(medicine.imageResId)
+
+        holder.addButton.setOnClickListener {
+            onAddToCart(medicine)
+        }
+    }
+
+    override fun getItemCount() = medicines.size
+}
